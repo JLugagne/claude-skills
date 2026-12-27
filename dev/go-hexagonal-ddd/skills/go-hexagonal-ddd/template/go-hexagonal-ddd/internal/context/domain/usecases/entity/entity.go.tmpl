@@ -1,0 +1,19 @@
+// Package {{ .Entity | lower }}uc declares the inbound use-case ports for {{ .Entity | lower }}s.
+package {{ .Entity | lower }}uc
+
+import (
+	"context"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+)
+
+// {{ .Entity }}Commands mutate {{ .Entity | lower }}s.
+type {{ .Entity }}Commands interface {
+	Create{{ .Entity }}(ctx context.Context, actor *domain.Actor, attrs domain.{{ .Entity }}Attributes) (*domain.{{ .Entity }}, error)
+	Update{{ .Entity }}(ctx context.Context, actor *domain.Actor, id domain.{{ .Entity }}ID, attrs domain.{{ .Entity }}Attributes) (*domain.{{ .Entity }}, error)
+}
+
+// {{ .Entity }}Queries never mutate state.
+type {{ .Entity }}Queries interface {
+	Get{{ .Entity }}(ctx context.Context, actor *domain.Actor, id domain.{{ .Entity }}ID) (*domain.{{ .Entity }}, error)
+}

@@ -1,0 +1,75 @@
+package {{ .Entity | lower }}repotest
+
+import (
+	"context"
+	"errors"
+	"testing"
+	"time"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/{{ .Entity | lower }}repo"
+)
+
+// TestContract is the shared behavioural contract every {{ .Entity }}Repository
+// adapter (Postgres, in-memory, ...) must satisfy. Adapter tests call it with
+// their concrete repository.
+func TestContract(t *testing.T, repo {{ .Entity | lower }}repo.{{ .Entity }}Repository) {
+	t.Helper()
+	ctx := context.Background()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	name := "contract-" + domain.NewID()
+
+	x, err := domain.New{{ .Entity }}(domain.{{ .Entity }}Attributes{Name: name}, now)
+	if err != nil {
+		t.Fatalf("New{{ .Entity }}: %v", err)
+	}
+	if err := repo.Create(ctx, x); err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+
+	got, err := repo.FindByID(ctx, x.ID())
+	if err != nil {
+		t.Fatalf("FindByID: %v", err)
+	}
+	if got.ID() != x.ID() {
+		t.Fatalf("FindByID id = %q, want %q", got.ID(), x.ID())
+	}
+	if got.Attributes().Name != name {
+		t.Fatalf("FindByID name = %q, want %q", got.Attributes().Name, name)
+	}
+
+	updatedName := name + "-updated"
+	if err := got.Update(domain.{{ .Entity }}Attributes{Name: updatedName}, now.Add(time.Second)); err != nil {
+		t.Fatalf("Update entity: %v", err)
+	}
+	if err := repo.Update(ctx, got); err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	reloaded, err := repo.FindByID(ctx, x.ID())
+	if err != nil {
+		t.Fatalf("FindByID after update: %v", err)
+	}
+	if reloaded.Attributes().Name != updatedName {
+		t.Fatalf("updated name = %q, want %q", reloaded.Attributes().Name, updatedName)
+	}
+
+	items, err := repo.List(ctx, name, 10)
+	if err != nil {
+		t.Fatalf("List: %v", err)
+	}
+	found := false
+	for _, item := range items {
+		if item.ID() == x.ID() {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("List query %q did not return %s", name, x.ID())
+	}
+
+	missing := domain.{{ .Entity }}ID(domain.NewID())
+	if _, err := repo.FindByID(ctx, missing); !errors.Is(err, domain.Err{{ .Entity }}NotFound) {
+		t.Fatalf("FindByID missing error = %v, want Err{{ .Entity }}NotFound", err)
+	}
+}

@@ -1,0 +1,17 @@
+// Package {{ .Other }}adapter is the anti-corruption layer between the
+// {{ .Context }} context and {{ .Other }}: it implements {{ .Context }}'s
+// {{ .Other }}port.{{ .Port }} on top of {{ .Other }}'s use-case ports,
+// translating types, IDs, actors and errors in both directions.
+package {{ .Other }}adapter
+
+import "{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/{{ .Other }}port"
+
+// Adapter is safe for concurrent use.
+type Adapter struct{}
+
+var _ {{ .Other }}port.{{ .Port }} = (*Adapter)(nil)
+
+// New returns the adapter implementing the {{ .Other }}port.{{ .Port }} interface.
+func New() *Adapter {
+	return &Adapter{}
+}

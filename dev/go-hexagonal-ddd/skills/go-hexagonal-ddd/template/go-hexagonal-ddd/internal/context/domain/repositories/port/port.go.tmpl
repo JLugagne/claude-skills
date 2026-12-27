@@ -1,0 +1,10 @@
+// Package {{ .Port | lower }} declares the outbound port for {{ .Port | lower }}.
+// One Go interface per concern, owned by the domain; document which domain
+// errors each method returns.
+package {{ .Port | lower }}
+
+// {{ .Port }} is implemented by an outbound adapter and consumed by app.
+type {{ .Port }} interface {
+	// Add methods here. Example:
+	// Send(ctx context.Context, to string, body string) error
+}

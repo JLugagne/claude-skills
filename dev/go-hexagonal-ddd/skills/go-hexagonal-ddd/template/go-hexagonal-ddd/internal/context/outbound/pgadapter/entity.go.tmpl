@@ -1,0 +1,106 @@
+package pgadapter
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/{{ .Entity | lower }}repo"
+)
+
+type {{ .Entity | lower }}Repository struct{ db DBTX }
+
+// New{{ .Entity }}Repository returns the port interface, not the concrete type.
+func New{{ .Entity }}Repository(db DBTX) {{ .Entity | lower }}repo.{{ .Entity }}Repository {
+	return &{{ .Entity | lower }}Repository{db: db}
+}
+
+const {{ .Entity | lower }}Columns = `x.id, x.name, x.created_at, x.updated_at`
+
+func scan{{ .Entity }}(row pgx.Row) (*domain.{{ .Entity }}, error) {
+	var (
+		id, name         string
+		created, updated time.Time
+	)
+	if err := row.Scan(&id, &name, &created, &updated); err != nil {
+		return nil, err
+	}
+	return domain.Reconstitute{{ .Entity }}(domain.{{ .Entity }}ID(id), domain.{{ .Entity }}Attributes{Name: name}, created, updated), nil
+}
+
+func (r *{{ .Entity | lower }}Repository) Create(ctx context.Context, x *domain.{{ .Entity }}) error {
+	attrs := x.Attributes()
+	_, err := r.db.Exec(ctx,
+		`INSERT INTO {{ .Context }}_{{ .Entity | lower }}s (id, name, created_at, updated_at) VALUES ($1, $2, $3, $4)`,
+		string(x.ID()), attrs.Name, x.CreatedAt(), x.UpdatedAt(),
+	)
+	if err != nil {
+		if code, _ := pgCode(err); code == uniqueViolation {
+			return domain.Wrap(domain.ErrConflict, "{{ .Entity | upper }}_ALREADY_EXISTS", "{{ .Entity | lower }} already exists")
+		}
+		return wrap("create {{ .Entity | lower }}", err)
+	}
+	return nil
+}
+
+func (r *{{ .Entity | lower }}Repository) Update(ctx context.Context, x *domain.{{ .Entity }}) error {
+	attrs := x.Attributes()
+	tag, err := r.db.Exec(ctx,
+		`UPDATE {{ .Context }}_{{ .Entity | lower }}s SET name = $1, updated_at = $2 WHERE id = $3`,
+		attrs.Name, x.UpdatedAt(), string(x.ID()),
+	)
+	if err != nil {
+		return wrap("update {{ .Entity | lower }}", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return domain.Err{{ .Entity }}NotFound
+	}
+	return nil
+}
+
+func (r *{{ .Entity | lower }}Repository) FindByID(ctx context.Context, id domain.{{ .Entity }}ID) (*domain.{{ .Entity }}, error) {
+	x, err := scan{{ .Entity }}(r.db.QueryRow(ctx,
+		`SELECT `+{{ .Entity | lower }}Columns+` FROM {{ .Context }}_{{ .Entity | lower }}s x WHERE x.id = $1`,
+		string(id),
+	))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, domain.Err{{ .Entity }}NotFound
+	}
+	if err != nil {
+		return nil, wrap("find {{ .Entity | lower }}", err)
+	}
+	return x, nil
+}
+
+func (r *{{ .Entity | lower }}Repository) List(ctx context.Context, query string, limit int) ([]*domain.{{ .Entity }}, error) {
+	if limit <= 0 {
+		limit = 50
+	}
+	rows, err := r.db.Query(ctx,
+		`SELECT `+{{ .Entity | lower }}Columns+` FROM {{ .Context }}_{{ .Entity | lower }}s x
+		 WHERE ($1 = '' OR x.name ILIKE '%' || $1 || '%')
+		 ORDER BY x.id
+		 LIMIT $2`,
+		query, limit,
+	)
+	if err != nil {
+		return nil, wrap("list {{ .Entity | lower }}s", err)
+	}
+	defer rows.Close()
+
+	items := make([]*domain.{{ .Entity }}, 0, limit)
+	for rows.Next() {
+		x, err := scan{{ .Entity }}(rows)
+		if err != nil {
+			return nil, wrap("scan {{ .Entity | lower }}", err)
+		}
+		items = append(items, x)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, wrap("iterate {{ .Entity | lower }}s", err)
+	}
+	return items, nil
+}

@@ -1,0 +1,28 @@
+// Package http is the {{ .Context }} context's HTTP inbound adapter.
+package http
+
+import (
+	"net/http"
+
+	"github.com/gorilla/mux"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/commands"
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/queries"
+)
+
+// App is satisfied by *app.App.
+type App interface {
+	commands.App
+	queries.App
+}
+
+// SetupRouter mounts every {{ .Context }} route under api (the /api/v1
+// subrouter), behind requireUser when provided.
+func SetupRouter(api *mux.Router, a App, requireUser func(http.Handler) http.Handler) {
+	protected := api.NewRoute().Subrouter()
+	if requireUser != nil {
+		protected.Use(mux.MiddlewareFunc(requireUser))
+	}
+	commands.SetupRouter(protected, a)
+	queries.SetupRouter(protected, a)
+}

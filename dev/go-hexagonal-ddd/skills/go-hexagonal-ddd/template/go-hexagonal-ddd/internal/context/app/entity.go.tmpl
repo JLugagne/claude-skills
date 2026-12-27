@@ -1,0 +1,59 @@
+package app
+
+import (
+	"context"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/uow"
+)
+
+func (a *App) Create{{ .Entity }}(ctx context.Context, actor *domain.Actor, attrs domain.{{ .Entity }}Attributes) (*domain.{{ .Entity }}, error) {
+	if err := requireActor(actor); err != nil {
+		return nil, err
+	}
+	x, err := domain.New{{ .Entity }}(attrs, a.now())
+	if err != nil {
+		return nil, err
+	}
+	if err := a.{{ .Entity | lower }}Repo.Create(ctx, x); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// Update{{ .Entity }} runs inside the unit of work and publishes events only
+// after the transaction commits.
+func (a *App) Update{{ .Entity }}(ctx context.Context, actor *domain.Actor, id domain.{{ .Entity }}ID, attrs domain.{{ .Entity }}Attributes) (*domain.{{ .Entity }}, error) {
+	if err := requireActor(actor); err != nil {
+		return nil, err
+	}
+	var out *domain.{{ .Entity }}
+	var events []domain.Event
+	err := a.uow.Do(ctx, func(ctx context.Context, r uow.Repositories) error {
+		x, err := r.{{ .Entity }}s().FindByID(ctx, id)
+		if err != nil {
+			return err
+		}
+		if err := x.Update(attrs, a.now()); err != nil {
+			return err
+		}
+		if err := r.{{ .Entity }}s().Update(ctx, x); err != nil {
+			return err
+		}
+		events = append(events, domain.NewEvent("{{ .Entity | lower }}.updated", map[string]any{"{{ .Entity | lower }}_id": string(x.ID())}, a.now()))
+		out = x
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	a.publish(ctx, events...)
+	return out, nil
+}
+
+func (a *App) Get{{ .Entity }}(ctx context.Context, actor *domain.Actor, id domain.{{ .Entity }}ID) (*domain.{{ .Entity }}, error) {
+	if err := requireActor(actor); err != nil {
+		return nil, err
+	}
+	return a.{{ .Entity | lower }}Repo.FindByID(ctx, id)
+}

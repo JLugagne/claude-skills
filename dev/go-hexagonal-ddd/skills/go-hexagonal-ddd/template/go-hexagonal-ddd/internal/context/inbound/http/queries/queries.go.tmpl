@@ -1,0 +1,24 @@
+// Package queries holds the {{ .Context }} read-side HTTP handlers.
+package queries
+
+import (
+	"net/http"
+
+	"github.com/gorilla/mux"
+)
+
+// App is the use-case surface the query handlers need.
+// add_aggregate injects each entity's Queries interface here.
+type App interface {
+	// scaffor:app
+}
+
+type svc struct{ app App }
+
+// SetupRouter registers every read route on api.
+func SetupRouter(api *mux.Router, app App) {
+	s := svc{app: app}
+	// scaffor:routes
+	_ = s
+	_ = http.MethodGet
+}

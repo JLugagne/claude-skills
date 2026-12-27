@@ -1,0 +1,40 @@
+// Package postgres holds the shared PostgreSQL plumbing (pool migrations with a
+// per-context goose version table).
+package postgres
+
+import (
+	"context"
+	"fmt"
+	"io/fs"
+	"log/slog"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/stdlib"
+	"github.com/pressly/goose/v3"
+)
+
+// Migrate applies the goose migrations in fsys for one bounded context, using a
+// per-context version table so contexts never share migration state. It is
+// idempotent.
+func Migrate(ctx context.Context, pool *pgxpool.Pool, fsys fs.FS, contextName string, log *slog.Logger) error {
+	sqlDB := stdlib.OpenDBFromPool(pool)
+	defer func() { _ = sqlDB.Close() }()
+
+	provider, err := goose.NewProvider(
+		goose.DialectPostgres,
+		sqlDB,
+		fsys,
+		goose.WithTableName(contextName+"_goose_db_version"),
+	)
+	if err != nil {
+		return fmt.Errorf("postgres: create goose provider for %s: %w", contextName, err)
+	}
+	results, err := provider.Up(ctx)
+	if err != nil {
+		return fmt.Errorf("postgres: migrate %s: %w", contextName, err)
+	}
+	if log != nil {
+		log.InfoContext(ctx, "migrations applied", "context", contextName, "count", len(results))
+	}
+	return nil
+}

@@ -1,0 +1,49 @@
+package commands
+
+import (
+	"net/http"
+
+	"github.com/gorilla/mux"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/converters"
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/shared"
+	"{{ .ModulePath }}/internal/pkg/httpjson"
+	v1 "{{ .ModulePath }}/pkg/{{ .Context }}/http/v1"
+)
+
+func register{{ .Entity }}Routes(api *mux.Router, s svc) {
+	api.HandleFunc("/{{ .Entity | lower }}s", shared.WithActor(s.create{{ .Entity }})).Methods(http.MethodPost)
+	api.HandleFunc("/{{ .Entity | lower }}s/{id}", shared.WithActor(s.update{{ .Entity }})).Methods(http.MethodPut)
+}
+
+func (s svc) create{{ .Entity }}(w http.ResponseWriter, r *http.Request, actor *domain.Actor) {
+	req, ok := decode[v1.{{ .Entity }}Request](w, r)
+	if !ok {
+		return
+	}
+	x, err := s.app.Create{{ .Entity }}(r.Context(), actor, converters.To{{ .Entity }}Attributes(req))
+	if err != nil {
+		shared.WriteDomainError(w, r, err)
+		return
+	}
+	httpjson.Respond(w, r, http.StatusCreated, converters.ToPublic{{ .Entity }}(x))
+}
+
+func (s svc) update{{ .Entity }}(w http.ResponseWriter, r *http.Request, actor *domain.Actor) {
+	req, ok := decode[v1.{{ .Entity }}Request](w, r)
+	if !ok {
+		return
+	}
+	id, err := shared.PathID(r, "id", domain.Parse{{ .Entity }}ID)
+	if err != nil {
+		shared.WriteDomainError(w, r, err)
+		return
+	}
+	x, err := s.app.Update{{ .Entity }}(r.Context(), actor, id, converters.To{{ .Entity }}Attributes(req))
+	if err != nil {
+		shared.WriteDomainError(w, r, err)
+		return
+	}
+	httpjson.Respond(w, r, http.StatusOK, converters.ToPublic{{ .Entity }}(x))
+}

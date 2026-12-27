@@ -1,0 +1,17 @@
+// Package {{ .Entity | lower }}repo declares the outbound persistence port for {{ .Entity | lower }}s.
+package {{ .Entity | lower }}repo
+
+import (
+	"context"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+)
+
+// {{ .Entity }}Repository persists {{ .Entity | lower }}s. FindByID and Update
+// return domain.Err{{ .Entity }}NotFound when no row matches.
+type {{ .Entity }}Repository interface {
+	Create(ctx context.Context, x *domain.{{ .Entity }}) error
+	Update(ctx context.Context, x *domain.{{ .Entity }}) error
+	FindByID(ctx context.Context, id domain.{{ .Entity }}ID) (*domain.{{ .Entity }}, error)
+	List(ctx context.Context, query string, limit int) ([]*domain.{{ .Entity }}, error)
+}

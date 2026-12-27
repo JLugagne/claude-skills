@@ -1,0 +1,35 @@
+// Package commands holds the {{ .Context }} write-side HTTP handlers.
+package commands
+
+import (
+	"net/http"
+
+	"github.com/gorilla/mux"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/shared"
+	"{{ .ModulePath }}/internal/pkg/httpjson"
+)
+
+// App is the use-case surface the command handlers need.
+// add_aggregate injects each entity's Commands interface here.
+type App interface {
+	// scaffor:app
+}
+
+type svc struct{ app App }
+
+// SetupRouter registers every write route on api.
+func SetupRouter(api *mux.Router, app App) {
+	s := svc{app: app}
+	// scaffor:routes
+	_ = s
+}
+
+func decode[T any](w http.ResponseWriter, r *http.Request) (T, bool) {
+	var req T
+	if err := httpjson.Decode(w, r, &req); err != nil {
+		shared.WriteDomainError(w, r, err)
+		return req, false
+	}
+	return req, true
+}

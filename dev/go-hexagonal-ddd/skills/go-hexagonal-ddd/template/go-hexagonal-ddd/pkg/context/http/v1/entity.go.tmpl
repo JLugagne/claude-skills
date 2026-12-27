@@ -1,0 +1,14 @@
+package v1
+
+// {{ .Entity }} is the public JSON shape of a {{ .Entity | lower }}.
+type {{ .Entity }} struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	CreatedAt string `json:"created_at"`
+	UpdatedAt string `json:"updated_at"`
+}
+
+// {{ .Entity }}Request is the create/update JSON body.
+type {{ .Entity }}Request struct {
+	Name string `json:"name"`
+}

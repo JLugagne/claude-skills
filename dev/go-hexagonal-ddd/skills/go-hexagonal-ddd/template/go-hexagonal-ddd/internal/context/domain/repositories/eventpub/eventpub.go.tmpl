@@ -1,0 +1,13 @@
+// Package eventpub declares the outbound event publication port.
+package eventpub
+
+import (
+	"context"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+)
+
+// Publisher publishes domain events after the transaction commits.
+type Publisher interface {
+	Publish(ctx context.Context, event domain.Event) error
+}

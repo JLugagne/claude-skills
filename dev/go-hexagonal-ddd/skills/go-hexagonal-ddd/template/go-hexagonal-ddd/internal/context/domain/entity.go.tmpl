@@ -1,0 +1,69 @@
+package domain
+
+import (
+	"strings"
+	"time"
+)
+
+var (
+	Err{{ .Entity }}NotFound = Wrap(ErrNotFound, "{{ .Entity | upper }}_NOT_FOUND", "{{ .Entity | lower }} not found")
+	Err{{ .Entity }}NameRequired = Wrap(ErrValidation, "{{ .Entity | upper }}_NAME_REQUIRED", "{{ .Entity | lower }} name is required")
+)
+
+// {{ .Entity }}ID is the typed identifier of a {{ .Entity }}.
+type {{ .Entity }}ID string
+
+// New{{ .Entity }}ID mints a time-ordered UUIDv7 {{ .Entity }}ID.
+func New{{ .Entity }}ID() {{ .Entity }}ID {
+	return {{ .Entity }}ID(NewID())
+}
+
+// Parse{{ .Entity }}ID validates raw as a UUID and returns the typed id.
+func Parse{{ .Entity }}ID(raw string) ({{ .Entity }}ID, error) {
+	id, err := parseUUID(raw)
+	return {{ .Entity }}ID(id), err
+}
+
+// {{ .Entity }}Attributes are the editable attributes of a {{ .Entity }}.
+type {{ .Entity }}Attributes struct {
+	Name string
+}
+
+// {{ .Entity }} is the aggregate root.
+type {{ .Entity }} struct {
+	id        {{ .Entity }}ID
+	attrs     {{ .Entity }}Attributes
+	createdAt time.Time
+	updatedAt time.Time
+}
+
+// New{{ .Entity }} validates attrs and creates a new {{ .Entity }}.
+func New{{ .Entity }}(attrs {{ .Entity }}Attributes, now time.Time) (*{{ .Entity }}, error) {
+	x := &{{ .Entity }}{id: {{ .Entity }}ID(NewID()), createdAt: now}
+	if err := x.Update(attrs, now); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// Reconstitute{{ .Entity }} rebuilds a {{ .Entity }} from trusted storage
+// without validation.
+func Reconstitute{{ .Entity }}(id {{ .Entity }}ID, attrs {{ .Entity }}Attributes, createdAt, updatedAt time.Time) *{{ .Entity }} {
+	return &{{ .Entity }}{id: id, attrs: attrs, createdAt: createdAt, updatedAt: updatedAt}
+}
+
+func (x *{{ .Entity }}) ID() {{ .Entity }}ID               { return x.id }
+func (x *{{ .Entity }}) Attributes() {{ .Entity }}Attributes { return x.attrs }
+func (x *{{ .Entity }}) CreatedAt() time.Time              { return x.createdAt }
+func (x *{{ .Entity }}) UpdatedAt() time.Time              { return x.updatedAt }
+
+// Update validates and replaces every attribute.
+func (x *{{ .Entity }}) Update(attrs {{ .Entity }}Attributes, now time.Time) error {
+	attrs.Name = strings.TrimSpace(attrs.Name)
+	if attrs.Name == "" {
+		return Err{{ .Entity }}NameRequired
+	}
+	x.attrs = attrs
+	x.updatedAt = now
+	return nil
+}

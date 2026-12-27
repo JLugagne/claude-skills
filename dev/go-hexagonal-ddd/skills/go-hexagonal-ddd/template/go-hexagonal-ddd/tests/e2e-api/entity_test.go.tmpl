@@ -1,0 +1,10 @@
+package e2eapi_test
+
+import "testing"
+
+// Test{{ .Entity }}Lifecycle exercises {{ .Entity }} through the public HTTP API
+// against a real Postgres container. Wire it to the e2e harness described in
+// references/testing.md before relying on it.
+func Test{{ .Entity }}Lifecycle(t *testing.T) {
+	t.Skip("TODO: wire new{{ .Context | title }}Env(t) and assert the HTTP lifecycle")
+}

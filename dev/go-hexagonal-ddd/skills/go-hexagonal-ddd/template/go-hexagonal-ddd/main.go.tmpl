@@ -1,0 +1,8 @@
+// Command {{ .AppName | lower }} runs the {{ .AppName | lower }} service from a single binary.
+package main
+
+import "{{ .ModulePath }}/cmd/{{ .AppName | lower }}"
+
+func main() {
+	{{ .AppName | lower }}.Execute()
+}

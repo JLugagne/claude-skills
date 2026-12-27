@@ -7,6 +7,7 @@ A [claude-mercato](https://github.com/JLugagne/claude-mercato) market — a coll
 | Profile | Description |
 |---------|-------------|
 | [`dev/go-hexagonal`](dev/go-hexagonal/README.md) | Go hexagonal architecture — TDD pipeline, security-first review, structured feature planning |
+| [`dev/go-hexagonal-ddd`](dev/go-hexagonal-ddd/README.md) | Deterministic bounded-context hex/DDD architecture for Go — scaffor templates + go-surgeon AST editing |
 | [`tools/mct-cli`](tools/mct-cli/README.md) | Reference skill for mct, the Git-based package manager for Claude agents and skills |
 
 ## Installation

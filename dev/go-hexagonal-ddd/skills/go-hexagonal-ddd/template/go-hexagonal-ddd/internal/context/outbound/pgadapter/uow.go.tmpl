@@ -1,0 +1,41 @@
+package pgadapter
+
+import (
+	"context"
+	"errors"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/uow"
+)
+
+type unitOfWork struct{ pool *pgxpool.Pool }
+
+// NewUnitOfWork returns the pgx-backed unit of work.
+func NewUnitOfWork(pool *pgxpool.Pool) uow.UnitOfWork {
+	return &unitOfWork{pool: pool}
+}
+
+func (u *unitOfWork) Do(ctx context.Context, fn func(ctx context.Context, r uow.Repositories) error) error {
+	tx, err := u.pool.BeginTx(ctx, pgx.TxOptions{})
+	if err != nil {
+		return wrap("begin transaction", err)
+	}
+	if err := fn(ctx, txRepositories{tx: tx}); err != nil {
+		if rbErr := tx.Rollback(context.WithoutCancel(ctx)); rbErr != nil && !errors.Is(rbErr, pgx.ErrTxClosed) {
+			return errors.Join(err, wrap("rollback", rbErr))
+		}
+		return err
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return wrap("commit", err)
+	}
+	return nil
+}
+
+type txRepositories struct{ tx pgx.Tx }
+
+// One accessor per repository participating in transactions is injected by
+// add_aggregate.
+// scaffor:tx-repositories

@@ -1,0 +1,68 @@
+// Package shared holds the cross-handler HTTP helpers of the {{ .Context }} context.
+package shared
+
+import (
+	"errors"
+	"log/slog"
+	"net/http"
+
+	"github.com/gorilla/mux"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/pkg/httpjson"
+)
+
+// WriteDomainError maps a domain error family to an HTTP status; unknown
+// errors become a logged generic 500 so internals never leak.
+func WriteDomainError(w http.ResponseWriter, r *http.Request, err error) {
+	status := http.StatusInternalServerError
+	switch {
+	case errors.Is(err, httpjson.ErrBadRequest):
+		httpjson.Error(w, r, http.StatusBadRequest, "BAD_REQUEST", "malformed request body")
+		return
+	case errors.Is(err, domain.ErrNotFound):
+		status = http.StatusNotFound
+	case errors.Is(err, domain.ErrValidation):
+		status = http.StatusBadRequest
+	case errors.Is(err, domain.ErrConflict):
+		status = http.StatusConflict
+	case errors.Is(err, domain.ErrUnauthorized):
+		status = http.StatusUnauthorized
+	case errors.Is(err, domain.ErrForbidden):
+		status = http.StatusForbidden
+	}
+	var derr *domain.Error
+	if status != http.StatusInternalServerError && errors.As(err, &derr) {
+		httpjson.Error(w, r, status, derr.Code, derr.Message)
+		return
+	}
+	slog.ErrorContext(r.Context(), "{{ .Context }}: unexpected error", "error", err)
+	httpjson.Error(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "internal server error")
+}
+
+// ActorFromRequest resolves the authenticated actor from the X-Actor-ID header.
+// Replace this with JWT/session validation for internet-facing services.
+func ActorFromRequest(r *http.Request) (*domain.Actor, error) {
+	id := r.Header.Get("X-Actor-ID")
+	if id == "" {
+		return nil, domain.ErrActorRequired
+	}
+	return domain.NewActor(id)
+}
+
+// WithActor resolves the authenticated actor before calling fn.
+func WithActor(fn func(w http.ResponseWriter, r *http.Request, actor *domain.Actor)) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		actor, err := ActorFromRequest(r)
+		if err != nil {
+			WriteDomainError(w, r, err)
+			return
+		}
+		fn(w, r, actor)
+	}
+}
+
+// PathID parses the {name} route variable.
+func PathID[T ~string](r *http.Request, name string, parse func(string) (T, error)) (T, error) {
+	return parse(mux.Vars(r)[name])
+}

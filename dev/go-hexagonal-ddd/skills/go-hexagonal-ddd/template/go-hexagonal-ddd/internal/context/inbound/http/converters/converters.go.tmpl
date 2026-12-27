@@ -1,0 +1,7 @@
+// Package converters maps {{ .Context }} domain values to and from the public
+// v1 HTTP contract.
+package converters
+
+import "time"
+
+func ts(t time.Time) string { return t.UTC().Format(time.RFC3339) }

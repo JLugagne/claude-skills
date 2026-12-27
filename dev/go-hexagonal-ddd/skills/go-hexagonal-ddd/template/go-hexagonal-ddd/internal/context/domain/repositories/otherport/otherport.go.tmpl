@@ -1,0 +1,9 @@
+// Package {{ .Other }}port is the {{ .Context }} domain's port toward the
+// {{ .Other }} bounded context. Implemented by bridge/{{ .Other }}adapter.
+package {{ .Other }}port
+
+// {{ .Port }} is owned by {{ .Context }} and translated by the anti-corruption layer.
+type {{ .Port }} interface {
+	// Add the operations {{ .Context }} needs. Example:
+	// Reserve(ctx context.Context, orderID string) error
+}

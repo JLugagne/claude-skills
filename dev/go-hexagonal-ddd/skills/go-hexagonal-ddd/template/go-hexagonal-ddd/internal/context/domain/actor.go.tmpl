@@ -1,0 +1,35 @@
+package domain
+
+// ActorKind distinguishes human callers from internal system actions.
+type ActorKind string
+
+const (
+	ActorKindUser   ActorKind = "user"
+	ActorKindSystem ActorKind = "system"
+)
+
+var ErrActorRequired = NewError("ACTOR_REQUIRED", "actor is required")
+
+// Actor is the authenticated identity on whose behalf an operation runs.
+// It is the single "who is calling" parameter threaded through use cases.
+type Actor struct {
+	id   string
+	kind ActorKind
+}
+
+// NewActor validates and builds a user actor.
+func NewActor(id string) (*Actor, error) {
+	if id == "" {
+		return nil, NewError("ACTOR_ID_REQUIRED", "actor id is required")
+	}
+	return &Actor{id: id, kind: ActorKindUser}, nil
+}
+
+// SystemActor returns the internal system actor.
+func SystemActor() *Actor {
+	return &Actor{id: "system", kind: ActorKindSystem}
+}
+
+func (a *Actor) ID() string        { return a.id }
+func (a *Actor) Kind() ActorKind   { return a.kind }
+func (a *Actor) IsSystem() bool    { return a.kind == ActorKindSystem }

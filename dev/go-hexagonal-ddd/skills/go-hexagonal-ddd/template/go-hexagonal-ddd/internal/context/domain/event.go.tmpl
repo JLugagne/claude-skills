@@ -1,0 +1,15 @@
+package domain
+
+import "time"
+
+// Event is a domain event published after the unit of work commits.
+type Event struct {
+	Type    string
+	Payload map[string]any
+	At      time.Time
+}
+
+// NewEvent builds an immutable event value.
+func NewEvent(eventType string, payload map[string]any, at time.Time) Event {
+	return Event{Type: eventType, Payload: payload, At: at}
+}

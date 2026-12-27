@@ -1,0 +1,7 @@
+# Example configuration for the {{ .AppName | lower }} binary.
+server:
+  address: ":8080"
+postgres:
+  url: "postgres://postgres:postgres@localhost:5432/{{ .AppName | lower }}?sslmode=disable"
+logger:
+  level: "info"

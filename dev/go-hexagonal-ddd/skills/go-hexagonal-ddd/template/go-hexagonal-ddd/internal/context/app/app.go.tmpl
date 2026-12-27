@@ -1,0 +1,61 @@
+// Package app implements the {{ .Context }} use-case ports by orchestrating the
+// repositories, the unit of work and the publishers. Dependencies are
+// injected through New.
+package app
+
+import (
+	"context"
+	"log/slog"
+	"time"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/eventpub"
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/uow"
+)
+
+// Deps are the app's collaborators; Now defaults to time.Now.
+type Deps struct {
+	UoW    uow.UnitOfWork
+	Events eventpub.Publisher
+	Now    func() time.Time
+	// scaffor:deps
+}
+
+// App implements every {{ .Context }} use-case port.
+type App struct {
+	uow    uow.UnitOfWork
+	events eventpub.Publisher
+	now    func() time.Time
+	// scaffor:fields
+}
+
+func New(d Deps) *App {
+	now := d.Now
+	if now == nil {
+		now = time.Now
+	}
+	return &App{
+		uow:    d.UoW,
+		events: d.Events,
+		now:    now,
+		// scaffor:new
+	}
+}
+
+func requireActor(actor *domain.Actor) error {
+	if actor == nil {
+		return domain.ErrActorRequired
+	}
+	return nil
+}
+
+func (a *App) publish(ctx context.Context, events ...domain.Event) {
+	if a.events == nil {
+		return
+	}
+	for _, e := range events {
+		if err := a.events.Publish(ctx, e); err != nil {
+			slog.WarnContext(ctx, "{{ .Context }}: publish event", "event", e.Type, "error", err)
+		}
+	}
+}

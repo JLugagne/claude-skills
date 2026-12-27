@@ -1,0 +1,13 @@
+// Package {{ .Adapter }} is the outbound adapter for the {{ .Port }} port.
+package {{ .Adapter }}
+
+import "{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/{{ .Port | lower }}"
+
+type adapter struct{}
+
+var _ {{ .Port | lower }}.{{ .Port }} = (*adapter)(nil)
+
+// New{{ .Port }} returns the port interface, not the concrete type.
+func New{{ .Port }}() {{ .Port | lower }}.{{ .Port }} {
+	return &adapter{}
+}

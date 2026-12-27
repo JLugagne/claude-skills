@@ -1,0 +1,20 @@
+package converters
+
+import (
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	v1 "{{ .ModulePath }}/pkg/{{ .Context }}/http/v1"
+)
+
+func ToPublic{{ .Entity }}(x *domain.{{ .Entity }}) v1.{{ .Entity }} {
+	a := x.Attributes()
+	return v1.{{ .Entity }}{
+		ID:        string(x.ID()),
+		Name:      a.Name,
+		CreatedAt: ts(x.CreatedAt()),
+		UpdatedAt: ts(x.UpdatedAt()),
+	}
+}
+
+func To{{ .Entity }}Attributes(r v1.{{ .Entity }}Request) domain.{{ .Entity }}Attributes {
+	return domain.{{ .Entity }}Attributes{Name: r.Name}
+}

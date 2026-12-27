@@ -1,0 +1,30 @@
+package queries
+
+import (
+	"net/http"
+
+	"github.com/gorilla/mux"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain"
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/converters"
+	"{{ .ModulePath }}/internal/{{ .Context }}/inbound/http/shared"
+	"{{ .ModulePath }}/internal/pkg/httpjson"
+)
+
+func register{{ .Entity }}Routes(api *mux.Router, s svc) {
+	api.HandleFunc("/{{ .Entity | lower }}s/{id}", shared.WithActor(s.get{{ .Entity }})).Methods(http.MethodGet)
+}
+
+func (s svc) get{{ .Entity }}(w http.ResponseWriter, r *http.Request, actor *domain.Actor) {
+	id, err := shared.PathID(r, "id", domain.Parse{{ .Entity }}ID)
+	if err != nil {
+		shared.WriteDomainError(w, r, err)
+		return
+	}
+	x, err := s.app.Get{{ .Entity }}(r.Context(), actor, id)
+	if err != nil {
+		shared.WriteDomainError(w, r, err)
+		return
+	}
+	httpjson.Respond(w, r, http.StatusOK, converters.ToPublic{{ .Entity }}(x))
+}

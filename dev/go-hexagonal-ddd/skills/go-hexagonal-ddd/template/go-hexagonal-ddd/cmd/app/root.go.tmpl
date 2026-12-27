@@ -1,0 +1,26 @@
+// Package {{ .AppName | lower }} holds the cobra commands of the {{ .AppName | lower }} binary.
+// Add serve, worker and migrate subcommands here; load config and build backends
+// in the command, then call each bounded context's New(Deps).
+package {{ .AppName | lower }}
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/spf13/cobra"
+)
+
+var rootCmd = &cobra.Command{
+	Use:   "{{ .AppName | lower }}",
+	Short: "{{ .AppName | lower }} service",
+}
+
+// Execute runs the root command and exits non-zero on error.
+func Execute() {
+	if err := rootCmd.Execute(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// scaffor:subcommands

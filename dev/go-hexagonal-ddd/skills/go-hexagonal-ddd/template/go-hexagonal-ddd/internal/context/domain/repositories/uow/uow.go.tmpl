@@ -1,0 +1,16 @@
+// Package uow declares the unit of work used for writes spanning several
+// repositories.
+package uow
+
+import "context"
+
+// Repositories are bound to the running transaction.
+type Repositories interface {
+	// scaffor:repositories
+}
+
+// UnitOfWork runs fn in one transaction: committed when fn returns nil,
+// rolled back otherwise, fn's error returned unchanged.
+type UnitOfWork interface {
+	Do(ctx context.Context, fn func(ctx context.Context, r Repositories) error) error
+}

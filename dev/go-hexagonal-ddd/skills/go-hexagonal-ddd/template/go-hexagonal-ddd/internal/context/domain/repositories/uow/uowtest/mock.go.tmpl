@@ -1,0 +1,32 @@
+// Package uowtest provides function-based test doubles for the uow ports.
+package uowtest
+
+import (
+	"context"
+
+	"{{ .ModulePath }}/internal/{{ .Context }}/domain/repositories/uow"
+)
+
+// MockRepositories is a function-field mock of uow.Repositories.
+// One Fn field per accessor is injected by the go-hexagonal-ddd template.
+type MockRepositories struct {
+	// scaffor:repositories-fields
+}
+
+// scaffor:repositories-methods
+
+var _ uow.Repositories = (*MockRepositories)(nil)
+
+// MockUnitOfWork is a function-field mock of uow.UnitOfWork.
+type MockUnitOfWork struct {
+	DoFn func(ctx context.Context, fn func(ctx context.Context, r uow.Repositories) error) error
+}
+
+var _ uow.UnitOfWork = (*MockUnitOfWork)(nil)
+
+func (m *MockUnitOfWork) Do(ctx context.Context, fn func(ctx context.Context, r uow.Repositories) error) error {
+	if m.DoFn == nil {
+		panic("MockUnitOfWork.DoFn not set")
+	}
+	return m.DoFn(ctx, fn)
+}

@@ -1,3 +1,7 @@
+---
+description: Checklist for unnecessary or low-value test review.
+---
+
 # Checklist: Unnecessary or Low-Value Tests
 
 **Burden of proof**: quote the specific assertion or setup that makes the test low-value. "This test

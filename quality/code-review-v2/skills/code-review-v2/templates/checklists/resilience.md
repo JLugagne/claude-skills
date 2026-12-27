@@ -1,3 +1,7 @@
+---
+description: Checklist for resilience and operational bounds review.
+---
+
 # Checklist: Resilience & Operational Bounds
 
 What happens when a request is slow, large, repeated, or goes through the proxies in front of the

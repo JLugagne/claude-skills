@@ -1,3 +1,7 @@
+---
+description: Rules for logging append-only decisions and context in kanban task discussions.
+---
+
 # Discussion protocol
 
 The `## Discussion` section is the most valuable part of the kanban. It's what makes context survive across sessions. Without disciplined logging, the system devolves into a glorified to-do list.

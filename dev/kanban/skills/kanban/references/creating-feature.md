@@ -1,3 +1,7 @@
+---
+description: Workflow for planning a new kanban feature from milestone PRD through epic breakdown to task files.
+---
+
 # Creating a new feature
 
 The most delicate workflow. A new feature means writing a milestone PRD, decomposing into epics with acceptance criteria, then decomposing each epic into tasks with Definition of Done — *all before any code is written*. The user is doing vibe coding and trusts you to structure the work, but the structure must be validated explicitly before files hit disk.

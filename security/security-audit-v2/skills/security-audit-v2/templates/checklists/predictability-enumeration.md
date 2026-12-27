@@ -1,3 +1,7 @@
+---
+description: Checklist for predictability, guessability, and enumeration flaws.
+---
+
 # Checklist: Predictability, Guessability & Enumeration Flaws (CWE-330, CWE-340, CWE-200)
 
 ## 1. Predictable Resource Identifiers & Sequential Sequences (CWE-340, CWE-342)

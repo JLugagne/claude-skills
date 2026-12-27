@@ -1,3 +1,7 @@
+---
+description: Checklist for architecture and structural design review.
+---
+
 # Checklist: Architecture & Structural Design
 
 ## 1. Boundaries & Coupling

@@ -1,3 +1,7 @@
+---
+description: Workflow for loading, starting, executing, and updating a kanban task.
+---
+
 # Working on a task
 
 Used once a task is identified (either by the user or via `selecting-task.md`). Covers loading context, drafting DoD and Actions, transitioning to `in_progress`, executing, and updating the file as work progresses.

@@ -1,3 +1,7 @@
+---
+description: Reference for the kanban shell scripts, their commands, arguments, and flags.
+---
+
 # Scripts
 
 Six commands, positional arguments plus a couple of flags. Designed so the LLM can't easily mis-invoke them.

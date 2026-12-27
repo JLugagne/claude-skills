@@ -1,3 +1,7 @@
+---
+description: Workflow for recording and resolving blocked kanban tasks.
+---
+
 # Handling blockers
 
 Used when work on a task can't proceed because of an external dependency, missing information, or an upstream issue.

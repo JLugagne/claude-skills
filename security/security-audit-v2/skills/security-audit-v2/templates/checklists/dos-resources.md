@@ -1,3 +1,7 @@
+---
+description: Checklist for application denial of service and resource exhaustion security.
+---
+
 # Checklist: Application Denial of Service (DoS/DDoS) & Resource Exhaustion (OWASP A04, API4)
 
 ## 1. Application-Layer DDoS & Connection Starvation (CWE-400)

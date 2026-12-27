@@ -1,3 +1,7 @@
+---
+description: Checklist for CI/CD pipeline security and infrastructure exposure.
+---
+
 # Checklist: CI/CD, Pipeline Security & Infrastructure Exposure (OWASP A05, A08)
 
 ## 1. GitHub Actions & CI/CD Pipeline Injection

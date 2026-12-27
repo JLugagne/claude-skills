@@ -1,3 +1,7 @@
+---
+description: Checklist for cryptography, secrets, and data protection security.
+---
+
 # Checklist: Cryptography, Secrets & Data Protection (OWASP A02, A09)
 
 ## 1. Cryptographic Algorithms & Primitives (A02:2021)

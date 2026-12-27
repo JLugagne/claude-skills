@@ -1,3 +1,7 @@
+---
+description: Checklist for adversarial correctness and logic review.
+---
+
 # Checklist: Adversarial Correctness & Logic Review
 
 Approach every function like someone trying to break it, not like a reviewer looking for reasons to

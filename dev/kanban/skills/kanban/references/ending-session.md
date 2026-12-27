@@ -1,3 +1,7 @@
+---
+description: Workflow for leaving a kanban task in a resumable state when a session ends mid-task.
+---
+
 # Ending a session mid-task
 
 Used when the session is ending but the current task isn't done. Critical for vibe coding because the next session (maybe days later) will have zero memory of the current state.

@@ -1,3 +1,7 @@
+---
+description: Checklist for missing test coverage review.
+---
+
 # Checklist: Missing Test Coverage
 
 **Burden of proof**: for every finding, name the exact function/branch and confirm — by searching the

@@ -1,3 +1,7 @@
+---
+description: Workflow for closing a kanban task safely, including the separate-reviewer audit and Definition of Done checks.
+---
+
 # Closing a task
 
 Used when work on a task is finished and it should be marked `done`. The closing process is the **last safety net** against marking a task done prematurely.

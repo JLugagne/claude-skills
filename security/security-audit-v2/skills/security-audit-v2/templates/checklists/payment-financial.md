@@ -1,3 +1,7 @@
+---
+description: Checklist for payment, billing, and financial logic security.
+---
+
 # Checklist: Payment, Billing & Financial Logic (OWASP A04, API6, API10)
 
 ## 1. Concurrency, Race Conditions & Double-Spending

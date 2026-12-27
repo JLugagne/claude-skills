@@ -1,3 +1,7 @@
+---
+description: Guidance for writing the milestone PRD that defines completion for a kanban milestone.
+---
+
 # Milestone planning (PRD)
 
 Every milestone needs a `PRD.md` at its root before any epics or tasks are created inside it. The PRD is the contract that defines what "this milestone is done" means.

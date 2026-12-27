@@ -1,3 +1,7 @@
+---
+description: Checklist for memory safety, low-level execution, and concurrency security.
+---
+
 # Checklist: Memory Safety, Low-Level Execution & Concurrency (CWE-415, CWE-416, CWE-119, CWE-362)
 
 ## 1. Memory Safety Vulnerabilities (C, C++, Rust Unsafe, Go cgo/unsafe)

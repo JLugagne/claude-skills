@@ -1,3 +1,7 @@
+---
+description: Checklist for dead code and unused artifact review.
+---
+
 # Checklist: Dead Code & Unused Artifacts
 
 **Burden of proof**: every finding in this checklist MUST include the exact reference-search command

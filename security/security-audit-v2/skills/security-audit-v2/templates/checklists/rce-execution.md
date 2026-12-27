@@ -1,3 +1,7 @@
+---
+description: Checklist for remote code execution and arbitrary execution security.
+---
+
 # Checklist: Remote Code Execution (RCE) & Arbitrary Execution (OWASP A03, A08)
 
 ## 1. OS Command & Shell Injection (CWE-78, CWE-88)

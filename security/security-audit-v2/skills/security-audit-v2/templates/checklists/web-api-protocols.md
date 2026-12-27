@@ -1,3 +1,7 @@
+---
+description: Checklist for web, API, and protocol security.
+---
+
 # Checklist: Web, API & Protocol Security (OWASP A03, A05, A10, API3, API7, API8, API9)
 
 ## 1. Server-Side Request Forgery (SSRF) & Cloud Metadata (A10:2021, API7:2023)

@@ -1,3 +1,7 @@
+---
+description: Checklist for path traversal, filesystem access, and file upload security.
+---
+
 # Checklist: Path Traversal, Filesystem Access & File Uploads (OWASP A01, A03)
 
 ## 1. Directory & Path Traversal (CWE-22, CWE-23)

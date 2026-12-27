@@ -1,3 +1,7 @@
+---
+description: Checklist for memory usage and resource efficiency review.
+---
+
 # Checklist: Memory Usage & Resource Efficiency
 
 ## 1. Growth & Cleanup

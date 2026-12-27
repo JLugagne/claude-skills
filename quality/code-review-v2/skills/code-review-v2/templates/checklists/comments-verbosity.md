@@ -1,3 +1,7 @@
+---
+description: Checklist for comment quality and verbosity review.
+---
+
 # Checklist: Comment Quality & Verbosity (AI-Generated Comment Bloat)
 
 ## 1. Filler Comments

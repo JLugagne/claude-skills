@@ -1,3 +1,7 @@
+---
+description: Schema and file layout for kanban milestones, epics, tasks, PRDs, and frontmatter.
+---
+
 # Structure
 
 The schema everything else builds on. Read this before creating or editing any task file, milestone PRD, or epic doc.

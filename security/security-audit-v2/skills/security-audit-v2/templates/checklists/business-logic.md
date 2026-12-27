@@ -1,3 +1,7 @@
+---
+description: Checklist for business logic, state integrity, and workflow bypass security.
+---
+
 # Checklist: Business Logic, State Integrity & Workflow Bypasses (OWASP A04, API6)
 
 ## 1. Workflow & State Machine Bypasses

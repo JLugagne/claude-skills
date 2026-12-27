@@ -1,3 +1,7 @@
+---
+description: Template for generating per-domain security audit task backlogs for security-audit-v2.
+---
+
 # Sprint Security Tasks: Domain `{{DOMAIN_NAME}}`
 
 ## Domain Information

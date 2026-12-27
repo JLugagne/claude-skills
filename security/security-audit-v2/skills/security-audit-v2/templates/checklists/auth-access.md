@@ -1,3 +1,7 @@
+---
+description: Checklist for authentication, authorization, and access control security.
+---
+
 # Checklist: Authentication, Authorization & Access Control (OWASP A01, A07, API1, API2, API5)
 
 ## 1. Broken Object Level Authorization (BOLA / IDOR - API1:2023, A01:2021)

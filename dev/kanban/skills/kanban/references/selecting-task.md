@@ -1,3 +1,7 @@
+---
+description: Workflow for picking the next kanban task to work on from the board.
+---
+
 # Selecting the next task
 
 Used when the user asks "what should I work on", "what's next", "where were we", or starts a session without naming a specific task.

@@ -1,3 +1,7 @@
+---
+description: Checklist for naming logic and consistency review.
+---
+
 # Checklist: Naming Logic & Consistency
 
 ## 1. Clarity

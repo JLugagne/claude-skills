@@ -1,3 +1,7 @@
+---
+description: Checklist for reviewing code against documented project conventions.
+---
+
 # Checklist: Project Conventions (Rules the Project Wrote Down)
 
 The project's own documented rules beat any generic style guide. This checklist is generated per run

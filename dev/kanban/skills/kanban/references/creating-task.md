@@ -1,3 +1,7 @@
+---
+description: Workflow for creating a single task inside an existing kanban epic.
+---
+
 # Creating a single task in an existing epic
 
 Used when the user wants to add work to an epic that already exists, without going through the full feature decomposition.

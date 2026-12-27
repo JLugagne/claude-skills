@@ -1,3 +1,7 @@
+---
+description: Checklist for persistence and database usage review.
+---
+
 # Checklist: Persistence & Database Usage
 
 Review how the code uses its database as a cost model, not as a syntax check: what each query reads per

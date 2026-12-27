@@ -1,3 +1,7 @@
+---
+description: Checklist for AI and LLM application security (OWASP Top 10 for LLM).
+---
+
 # Checklist: AI & LLM Applications (OWASP Top 10 for LLM)
 
 ## 1. Prompt Injection: Direct & Indirect (LLM01)

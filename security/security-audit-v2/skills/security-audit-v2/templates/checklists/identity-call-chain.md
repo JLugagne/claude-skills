@@ -1,3 +1,7 @@
+---
+description: Checklist for identity sources, trust boundaries, and call-chain security.
+---
+
 # Checklist: Identity Sources, Trust Boundaries & Call Chain (OWASP A01, A04, A05, A07, API2, API8)
 
 A service behind a gateway inherits every assumption the gateway makes and every gap it leaves. Audit

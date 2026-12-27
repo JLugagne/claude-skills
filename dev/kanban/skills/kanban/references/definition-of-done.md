@@ -1,3 +1,7 @@
+---
+description: Guidance for writing verifiable Definition of Done items for kanban tasks.
+---
+
 # Definition of Done
 
 The `## Definition of Done` section is what separates "code was written" from "the feature works." This file explains how to write DoD items that actually catch incomplete work.

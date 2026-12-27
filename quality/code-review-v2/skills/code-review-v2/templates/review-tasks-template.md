@@ -1,3 +1,7 @@
+---
+description: Template for generating per-unit review task backlogs for code-review-v2.
+---
+
 # Review Tasks: `{{UNIT_NAME}}`
 
 ## Unit Information

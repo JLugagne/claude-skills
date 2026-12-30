@@ -19,6 +19,17 @@ implement production code and never review your own plan.
 
 ## Step-by-Step Protocol
 
+### 0. Sprint 0 & Pre-Sprint Ground-Truth Fixture Capture (Host-Only)
+Sandboxed implementers and reviewers cannot reach host daemons or live external CLIs/APIs.
+- In **Sprint 0** (and before any sprint introducing a new external subcommand, stream, or API
+  endpoint), run a reproducible host capture script (`scripts/capture-fixtures.sh`) to save real
+  outputs and version metadata into `testdata/`.
+- Capture **both** finite commands (`--help`, real JSON payloads, error shapes) **and** bounded
+  live sessions of streaming endpoints (e.g., initial replay/sync sentinel + at least one real
+  live event triggered against a real instance).
+- **Never** let a slice start against hand-invented external wire schemas; if a required fixture
+  cannot be captured automatically, stop and ask the human to capture it on the host first.
+
 ### 1. Readiness Gate (before creating any worktree)
 Run:
 ```bash

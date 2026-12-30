@@ -27,6 +27,10 @@ Assume every `@test(...)` / `@property(...)` tag is guilty until traced:
   with zero code/test edits). Verify the underlying code/test truly matches the updated rule text.
 - **Mutation & property results:** verify every `verify: [property]` invariant has a real generator
   and inspect surviving mutants reported by `gremlins` / `stryker` on `critical_pkgs`.
+- **External fixture provenance:** for any slice parsing external CLI, daemon, or streaming wire
+  outputs, verify `testdata/` fixtures are real host-captured payloads (matching actual wire event
+  types, actions, initial replay/sync markers, and fields) rather than hand-invented schemas.
+  Fail the slice if parsers or event whitelists rely on unverified synthetic fixtures.
 
 ### 3. Local Correctness & Conventions
 - Nil/zero/error handling, resource cleanup, bounded loops/inputs, and project architectural rules

@@ -58,17 +58,25 @@ and verified by **1 cross-family reviewer**. Target **4–8 agents total per spr
 
 ## Anti-Goodhart & Test Pyramid Rules
 
-1. **No degenerate fixtures:** every `invariant` marked `verify: [property]` in `tropis` must be
+1. **Ground-truth external fixtures in Sprint 0 (never hand-invent wire schemas):** when the project
+   integrates with an external CLI, daemon, or API that sandboxed implementers and reviewers cannot
+   reach, **Sprint 0 must capture real outputs on the host** into `testdata/` via a reproducible
+   `scripts/capture-fixtures.sh` script (recording tool version metadata). Capture **both** finite
+   commands (`--help`, real JSON responses, error outputs) **and** bounded live captures of
+   streaming endpoints (including initial replay/sync markers and at least one real live event).
+   Hand-invented JSON/NDJSON fixtures create a shared blind spot where unit tests, mocks, and
+   cross-family reviews all pass against a false schema.
+2. **No degenerate fixtures:** every `invariant` marked `verify: [property]` in `tropis` must be
    backed by a property-based test (`pgregory.net/rapid` in Go, `fast-check` in TS) tagged
    `@property(<ID>.I<n>#<hash>)`.
-2. **Targeted deterministic mutation testing:** run `gremlins` (Go) or `stryker` (TS) only on
+3. **Targeted deterministic mutation testing:** run `gremlins` (Go) or `stryker` (TS) only on
    modified `domain/` and `app/` files of the slice. Never run manual LLM mutation proofs on boilerplate.
-3. **Fast test pyramid from day 1:**
+4. **Fast test pyramid from day 1:**
    - Pure logic, parsers, invariants -> Go/Vitest unit + property tests.
    - UI components, layout, compact viewports (390 px), i18n -> **Vitest browser mode**.
    - Playwright strictly for cross-screen journeys, auth, IDOR, and 1 smoke test per screen.
    - Shell/script self-tests must stay under **15 s total**.
-4. **Never chase an arbitrary total-seconds SLA** (e.g. "under 600 s") across sprints; instead keep
+5. **Never chase an arbitrary total-seconds SLA** (e.g. "under 600 s") across sprints; instead keep
    mid-sprint runs scoped and run the full suite **once** at sprint close-out.
 
 ## State Mutations with `fmpath`

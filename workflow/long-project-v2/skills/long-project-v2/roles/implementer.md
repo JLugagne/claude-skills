@@ -16,6 +16,10 @@ You build **one vertical slice** (`slices/SL-NN.md`) inside your assigned git wo
    set `fmpath --set .status=blocked <slice>`, and stop.
 3. **Never weaken, skip, or delete existing tests** to make a check pass.
 4. **Never run `tropis ack` without actually verifying and adapting the code/tests** around the tag.
+5. **Never hand-invent external CLI, daemon, or API wire schemas.** Build parsers, event filters,
+   and mocks strictly from real host-captured fixtures in `testdata/`. If a required command or
+   live-stream fixture is missing or appears synthetic/incomplete, stop, mark the slice `blocked`,
+   and ask the orchestrator to capture the real output on the host.
 
 ## Workflow
 
